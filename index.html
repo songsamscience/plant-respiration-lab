@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.1">
+<meta name="version" content="1.2">
 <meta name="description" content="검정말을 넣은 BTB 용액 시험관을 빛 조건을 달리해 두고 색 변화를 견주며 식물의 호흡과 광합성의 관계를 알아보는 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 식물의 호흡과 광합성">
 <meta property="og:description" content="BTB로 보는 낮과 밤 — 빛 하나에 세 시험관의 색이 갈라져요">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://songsamscience.github.io/plant-respiration-lab/">
+<meta property="og:image" content="https://songsamscience.github.io/plant-respiration-lab/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="송쌤과학 가상실험실 | 식물의 호흡과 광합성 첫 화면">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" id="metaTheme" content="#101b28">
 <title>송쌤과학 가상실험실 | 식물의 호흡과 광합성</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23F6F3EA'/%3E%3Crect%20x='10'%20y='12'%20width='11'%20height='40'%20rx='5.5'%20fill='%23E2C12E'/%3E%3Crect%20x='26.5'%20y='12'%20width='11'%20height='40'%20rx='5.5'%20fill='%234E9E4A'/%3E%3Crect%20x='43'%20y='12'%20width='11'%20height='40'%20rx='5.5'%20fill='%232D5FAE'/%3E%3Crect%20x='8'%20y='44'%20width='48'%20height='5'%20rx='2'%20fill='%23B98F5E'/%3E%3C/svg%3E">
@@ -16,7 +22,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){try{var t=localStorage.getItem('ssv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
-/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.1 (정식판 — 탭 · 학번·이름 · 학습 리포트) ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.2 (정식판 — 탭 · 학번·이름 · 학습 리포트) ═══════
    shell.css(v2) 전체 사본 + 탭·폼·대화상자 부품·휴대폰 아래 탭 내비. shell.css와 함께 넣지 않는다.
    ① 테마와 무관한 토큰 → ② 테마 토큰(두 블록, 같은 목록) → ③ 마감 기본층 → ④ 껍데기 부품
    실험실마다 달라지는 장면 토큰·배치는 각 실험실 src/app.css에 둔다. */
@@ -1014,6 +1020,37 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
   .pv .pl .ln-leaf{fill:#EEF5EA}
 }
 
+/* ═══ v1.2 직접 조작(drag.js) — 시간 손잡이 · 포일 · 해 · 되돌리기 ═══ */
+.tprog{min-height:44px}
+.tp-track{position:relative;min-width:0;height:44px;margin:0 8px;display:flex;align-items:center}
+.tp-track .tp-bar{flex:1;min-width:0}
+.tp-knob{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:10px;background:transparent;transform:translate(-50%,-50%);scroll-margin-top:var(--sticky-h,0px)}
+.tp-knob::after{content:'';position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--accent);border:3px solid var(--surface-1);box-shadow:0 0 0 1px var(--line-2),0 1px 3px #0005}
+.tp-knob[aria-disabled="true"]{cursor:default}
+.tp-knob.drag-src[aria-disabled="true"]{touch-action:pan-y}
+.tp-knob[aria-disabled="true"]::after{opacity:.55}
+.foil-hit.drag-src[aria-disabled="true"]{touch-action:pan-y;cursor:default}
+/* 밝은 장면(흰 종이·하늘) 위에서는 강조색 윤곽이 흐리다 → 두 테마 같은 어두운 윤곽 + 흰 띠 */
+.foil-hit.drag-src:focus-visible,.sun-hit.drag-src:focus-visible{outline:2px solid #14260C;outline-offset:2px;box-shadow:0 0 0 5px #ffffffb8}
+.sun-hit{position:absolute;z-index:2;margin:0;padding:0;border:0;border-radius:12px;background:transparent;transform:translate(-50%,-50%)}
+.sun-hit[data-dim="true"]::after{content:'';position:absolute;inset:18%;border-radius:50%;border:2px dashed #F2C744}
+@media (hover:hover) and (pointer:fine){.sun-hit:hover{outline:2px dashed #14260C;outline-offset:1px}}
+.undo-btn{position:relative;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px 0 9px;border:1px solid var(--line-2);border-radius:var(--r-2);background:color-mix(in oklab,var(--surface-1) 88%,transparent);color:var(--text-1);font:600 13px/1 var(--font-ui);cursor:pointer;white-space:nowrap;box-shadow:var(--edge-hi)}
+.undo-btn::before{content:'';position:absolute;inset:-5px}
+.undo-btn svg.ic{width:18px;height:18px}
+.undo-btn[hidden],.undo-btn3[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.undo-btn:hover{background:var(--surface-2)}}
+.stage-tools{flex-direction:row-reverse;gap:10px}
+.stage-box[data-view="tall"] .stage-tools{flex-direction:column;align-items:flex-start}
+#undo2{position:absolute;z-index:3;top:8px;right:8px}
+.pstage-box[data-view="tall"] #undo2{top:auto;bottom:6px;right:6px}
+.undo-btn3{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:600px){
+  .undo-btn{width:44px;height:44px;padding:0;justify-content:center}.undo-btn span{display:none}.undo-btn::before{inset:0}
+  .undo-btn3{padding:0 12px}.undo-btn3 span{display:none}
+}
+@media print{.undo-btn,.undo-btn3,.tp-knob,.sun-hit{display:none}}
+
 </style>
 </head>
 <body data-lab="plant-respiration-lab" data-shell="v3">
@@ -1055,7 +1092,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
         <div class="stage" id="stage">
           <div class="scene-host" id="sceneHost"></div>
           <button type="button" class="foil-hit" id="foilHit" aria-label="시험관 C의 포일 벗기기"></button>
-          <div class="stage-tools"><button class="save-btn" aria-label="실험 결과를 PNG 이미지로 저장 (C)" title="실험 결과를 PNG 이미지로 저장 (C)"></button></div>
+          <div class="stage-tools"><button class="save-btn" aria-label="실험 결과를 PNG 이미지로 저장 (C)" title="실험 결과를 PNG 이미지로 저장 (C)"></button><button type="button" class="undo-btn" id="undo1" hidden aria-label="되돌리기 — 마지막 끌기 하나 취소 (Ctrl+Z)" title="되돌리기 (Ctrl+Z)"></button></div>
         </div>
       </div>
       <div class="pg-wrap" id="pgWrap"><div class="pgrid" id="pgrid" role="group" aria-label="시험관마다 30분 뒤 색 예상과 결과"></div></div>
@@ -1065,7 +1102,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
       <div class="dial3" id="dial3" role="radiogroup" aria-label="빛의 세기"></div>
       <div class="tbw"><div class="timebar" id="timebar">
         <button type="button" class="btn tb-reset" id="resetBtn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></svg><span>처음으로</span></button>
-        <div class="tprog"><span class="tp-l">0분</span><div class="tp-bar" id="tpBar" role="progressbar" aria-label="흐른 시간" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i id="tpFill"></i></div><span class="tp-l">30분</span><b class="tp-now num" id="tpNow">0분</b></div>
+        <div class="tprog"><span class="tp-l">0분</span><div class="tp-track" id="tpTrack"><div class="tp-bar" id="tpBar" aria-hidden="true"><i id="tpFill"></i></div><button type="button" class="tp-knob" id="tpKnob" role="slider" aria-label="흐른 시간 — 손잡이를 끌거나 ← → 키로 바꾸기" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></button></div><span class="tp-l">30분</span><b class="tp-now num" id="tpNow">0분</b></div>
         <button type="button" class="btn primary tb-main" id="mainBtn"></button>
       </div></div>
       <div class="ruler-box">
@@ -1087,7 +1124,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
   <div class="lab2" id="lab2">
     <div class="pcol">
       <h2 class="sr-only">딸기 포기 장면 — 잎 뒷면의 기공 확대 원</h2>
-      <div class="pstage-box" id="pstageBox"><div class="pstage" id="pstage"><div class="scene-host" id="plantHost"></div></div></div>
+      <div class="pstage-box" id="pstageBox"><div class="pstage" id="pstage"><div class="scene-host" id="plantHost"></div><button type="button" class="sun-hit" id="sunHit" aria-label="해 — 위아래로 끌거나 ↑ ↓ 키로 빛의 세기 바꾸기"></button><button type="button" class="undo-btn" id="undo2" hidden aria-label="되돌리기 — 마지막 끌기 하나 취소 (Ctrl+Z)" title="되돌리기 (Ctrl+Z)"></button></div></div>
       <div class="ptoggles" id="ptoggles" role="group" aria-label="일어나는 곳 보기">
         <button type="button" class="ptg ptg-resp" data-ptg="resp" aria-pressed="false"><i class="ptg-mk" aria-hidden="true"></i><span>호흡이 일어나는 곳</span></button>
         <button type="button" class="ptg ptg-photo" data-ptg="photo" aria-pressed="false"><i class="ptg-mk" aria-hidden="true"></i><span>광합성이 일어나는 곳</span></button>
@@ -1146,7 +1183,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
       <div class="d-head"><h2 class="cap">① 관계 모식도 완성하기</h2><button class="save-btn" aria-label="모식도와 비교표를 PNG 이미지로 저장 (C)" title="모식도와 비교표를 PNG 이미지로 저장 (C)"></button></div>
       <div class="board-box" id="boardBox"><div class="board" id="board"><div class="scene-host" id="relHost"></div><div class="blanks" id="blanks" role="group" aria-label="모식도의 빈칸 6개"></div></div></div>
       <div class="cardrow" id="cardrow" role="group" aria-label="카드 6장"></div>
-      <div class="d-btns"><button type="button" class="btn" id="cardsHome">카드 모두 내려놓기</button><button type="button" class="btn primary" id="checkD">모식도 확인하기</button></div>
+      <div class="d-btns"><button type="button" class="btn" id="cardsHome">카드 모두 내려놓기</button><button type="button" class="btn undo-btn3" id="undo3" hidden aria-label="되돌리기 — 마지막으로 옮긴 카드 하나 되돌리기 (Ctrl+Z)" title="되돌리기 (Ctrl+Z)"></button><button type="button" class="btn primary" id="checkD">모식도 확인하기</button></div>
       <p class="say" id="sayD" aria-live="polite"></p>
     </div>
     <div class="tcol3">
@@ -1182,7 +1219,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
 <div class="sr-only" id="live" aria-live="polite"></div>
 <div class="printview" id="printview"></div>
 <script>
-/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.1 (정식판) — 테마 · 전체화면 · 화면 탭 · 도움말 · 원리 카드 · 결과 저장 · 학번·이름 · 학습 리포트 연결 · 단축키 ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.2 (정식판) — 테마 · 전체화면 · 화면 탭 · 도움말 · 원리 카드 · 결과 저장 · 학번·이름 · 학습 리포트 연결 · 단축키 ═══════
    shell.js(v2) 전체 사본에 화면 탭·학번·이름·이어하기·초기화·리포트 연결을 더했다. 전역 이름은 그대로 SS.
    각 실험실은 SS.init({...})을 한 번 부른다. 채널 주소는 이 파일의 CHANNELS 한 곳에서만 정의한다. */
 const SS = (() => {
@@ -1287,14 +1324,28 @@ const SS = (() => {
           keepHold = offer;
           student = { sid: withName ? sid : '', name: withName ? name : '', asked: true, keep: keep && withName && !!sid };
           store.set('student', student);
+          if (offer) { offerKept(sid, cb); return; }   // v3.2: 토스트로 띄우면 곧바로 뒤 토스트(결과 저장)·리포트 창에 덮였다 → 같은 창에서 고르게
           closeModal();
-          if (offer) toast('이 기기에 남긴 지난 기록이 있어요.', { action: '지난 기록 이어하기', onAction: () => restoreKept(sid) });
           cb && cb();
         };
         $('#sidOk').onclick = () => done(true);
         const nn = $('#noName'); if (nn) nn.onclick = () => done(false);
         ['#sidIn', '#nameIn'].forEach(s => $(s).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(true); } }));
         setTimeout(() => $('#sidIn').focus(), 30);
+      },
+    });
+  }
+
+  /* v3.2 지난 기록 이어하기 제안 — 학번 창을 닫지 않고 그 자리에서 고른다. 새로 시작하면 하려던 일(cb)을 잇는다 */
+  function offerKept(sid, cb) {
+    openModal('지난 기록이 있어요', `
+      <p class="help-p">학번 ${esc(sid)}(으)로 이 기기에 남긴 지난 기록이 있어요. 이어서 할까요? 이어서 하면 실험실을 그 기록으로 다시 불러와요.</p>
+      <div class="dialog-actions"><button class="btn" id="keepNew">새로 시작</button><button class="btn primary" id="keepGo">지난 기록 이어하기</button></div>`, {
+      narrow: true,
+      onOpen: () => {
+        $('#keepGo').onclick = () => { closeModal(); restoreKept(sid); };
+        $('#keepNew').onclick = () => { closeModal(); cb && cb(); };
+        setTimeout(() => $('#keepGo').focus(), 30);
       },
     });
   }
@@ -1582,6 +1633,7 @@ const SS = (() => {
       ctx.fillStyle = tok('--text-2'); ctx.font = `500 ${font(15 * k)}`;
       ctx.fillText(`${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`, rx, ry); ry += 26 * k;
       ctx.fillText('© 송쌤과학 · @songsamscience', rx, ry);
+      if (CFG.version) { ry += 22 * k; ctx.fillStyle = tok('--text-3'); ctx.font = `500 ${font(13 * k)}`; ctx.fillText(`v${CFG.version}`, rx, ry); }   // v3.2 판 표기(지침 §4.1, 도움말과 같은 APP_VERSION)
       ctx.textAlign = 'left';
       const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
       if (!blob) throw new Error('blob');
@@ -1687,6 +1739,252 @@ const SS = (() => {
 })();
 
 /* ═══════ 이 실험실 ═══════ */
+/* ═══════ 송쌤과학 중2 가상실험실 공용 끌기 drag.js v1.0 (2026-12-12, 공통 껍데기 v3.2) — 전역 Drag ═══════
+   지침 v10.15 §3.1.8(드래그 대체)·§3.1.9(직접 조작)·§17.2 「직접 조작 세부」의 규칙을 한 곳에 모은다.
+   lab.json "common_js"에 "drag.js"를 넣는다(SS 다음에 실린다). 쓰는 법·API 표는 중2/_공통/README.md 「drag.js」.
+   - 포인터: 첫 손가락·왼쪽 단추만, pointerdown에서 setPointerCapture, up·cancel·lostpointercapture에서 정리
+   - 누르기/끌기: threshold(기본 5px) 전에 떼면 onTap, 넘으면 끌기
+   - 붙는 목적지: targets의 상자 안(+snapPad)이면 over. 끄는 동안 .drag-target·.drag-over 강조, 놓을 곳이 아니면 200ms 동안 제자리로
+   - 세로 목록(mode:'list'): touch-action:pan-y, 터치는 가로 움직임이나 길게 누르기(hold 250ms)로 끌기 시작, 세로로 쓸면 스크롤
+   - SVG: touchstart preventDefault(passive:false), 끄는 중 touchmove preventDefault
+   - 키보드: 목적지가 있으면 Enter/Space로 들기 → 화살표로 고르기 → Enter 놓기·Esc 취소, 없으면 화살표 = onNudge. 알림은 SS.announce
+   - 되돌리기: history(Drag.history)를 주면 끌기·놓기 한 번 = 한 단계
+   - 처음 한 번 안내: Drag.coach(el, '끌어서 …', {key})
+   끄는 동안 잡힌 요소를 innerHTML 등으로 다시 만들지 않는다(포인터 캡처가 끊김). 자리는 onMove/onDrop에서 속성·transform만 바꾼다. */
+const Drag = (() => {
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSvg = e => typeof SVGElement !== 'undefined' && e instanceof SVGElement;
+  const say = m => { if (m && typeof SS !== 'undefined' && SS.announce) SS.announce(m); };
+  const tlabel = t => (t && (t.getAttribute('aria-label') || t.dataset.label || t.id)) || '놓을 곳';
+  let active = null, cssDone = false;
+
+  function css() {
+    if (cssDone) return; cssDone = true;
+    const s = document.createElement('style'); s.id = 'drag-css';
+    s.textContent = `
+.drag-src{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.drag-src.drag-list{touch-action:pan-y}
+.drag-src.dragging,.drag-src.dragging *{cursor:grabbing}
+.drag-src:focus{outline:none}
+.drag-src:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg .drag-src:focus-visible{filter:drop-shadow(0 0 1.5px var(--accent)) drop-shadow(0 0 1.5px var(--accent))}
+.drag-target:not(svg *){outline:2px dashed var(--accent);outline-offset:2px}
+svg .drag-target{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.drag-target.drag-over:not(svg *){outline-style:solid;background-color:color-mix(in srgb,var(--accent) 14%,transparent)}
+svg .drag-target.drag-over{stroke-dasharray:none;stroke-width:3}
+.drag-back{transition:translate var(--back,200ms) cubic-bezier(.2,.7,.3,1)}
+.drag-coach{position:fixed;z-index:70;max-width:min(260px,calc(100vw - 24px));padding:7px 11px;border-radius:var(--r-2);background:var(--text-1);color:var(--surface-1);font:600 13px/1.4 var(--font-ui);box-shadow:var(--shadow-2);pointer-events:none;opacity:0;translate:0 4px;transition:opacity .18s,translate .18s}
+.drag-coach.on{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.drag-back,.drag-coach{transition:none}}`;
+    document.head.appendChild(s);
+  }
+
+  /* 끌 수 있는 물체 하나. o: 아래 README 표 */
+  function make(el, o = {}) {
+    css();
+    const list = o.mode === 'list', TH = o.threshold ?? 5, HOLD = o.hold ?? 250, PAD = o.snapPad ?? 8, BACK = o.backMs ?? 200;
+    const label = o.label || el.getAttribute('aria-label') || '물체';
+    el.classList.add('drag-src'); if (list) el.classList.add('drag-list');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label);
+    let p = null, kp = null, backT = 0;
+    const svgRoot = () => o.svg || (isSvg(el) ? (el.ownerSVGElement || el) : null);
+    const pt = (cx, cy) => { const s = svgRoot(); if (!s || !SS.svgPoint) return { x: cx, y: cy }; const q = SS.svgPoint(s, cx, cy); return { x: q.x, y: q.y }; };
+    const targets = () => (typeof o.targets === 'function' ? o.targets() : o.targets ? [...document.querySelectorAll(o.targets)] : []).filter(Boolean);
+    const overAt = (cx, cy) => {
+      let best = null, bd = 1e9;
+      for (const t of targets()) {
+        const r = t.getBoundingClientRect(); if (!r.width && !r.height) continue;
+        if (cx < r.left - PAD || cx > r.right + PAD || cy < r.top - PAD || cy > r.bottom + PAD) continue;
+        const d = Math.hypot(cx - (r.left + r.right) / 2, cy - (r.top + r.bottom) / 2); if (d < bd) { bd = d; best = t; }
+      }
+      return best;
+    };
+    const mark = over => targets().forEach(t => { t.classList.add('drag-target'); t.classList.toggle('drag-over', t === over); });
+    const unmark = () => document.querySelectorAll('.drag-target').forEach(t => t.classList.remove('drag-target', 'drag-over'));
+    const info = (cx, cy, kind, over) => { const a = pt(cx, cy); return { el, kind, cx, cy, x: a.x, y: a.y, dx: p ? a.x - p.x0 : 0, dy: p ? a.y - p.y0 : 0, over: over || null, overId: over ? (over.dataset.drop || over.id || null) : null }; };
+    // 화면 이동량(px) → 부모 좌표 단위 (SVG는 부모의 화면 변환을 거꾸로)
+    const follow = (mx, my) => {
+      if (o.follow === false) return;
+      let ux = mx, uy = my;
+      if (p.inv) { ux = p.inv.a * mx + p.inv.c * my; uy = p.inv.b * mx + p.inv.d * my; }
+      el.style.translate = `${ux}px ${uy}px`;
+    };
+    const clearFollow = () => { el.classList.remove('drag-back'); el.style.translate = ''; };
+    function back(inf) {
+      if (o.follow === false) { o.onRevert && o.onRevert(inf); return; }
+      clearTimeout(backT);
+      if (REDUCED) { clearFollow(); o.onRevert && o.onRevert(inf); return; }
+      el.style.setProperty('--back', BACK + 'ms'); el.classList.add('drag-back');
+      requestAnimationFrame(() => { el.style.translate = '0px 0px'; });
+      backT = setTimeout(() => { clearFollow(); o.onRevert && o.onRevert(inf); }, BACK + 40);
+    }
+
+    function cleanup() {
+      if (!p) return;
+      clearTimeout(p.holdT);
+      try { if (el.hasPointerCapture && el.hasPointerCapture(p.id)) el.releasePointerCapture(p.id); } catch (e) { }
+      el.classList.remove('dragging'); unmark();
+      p = null; if (active === h) active = null;
+    }
+    function begin() {
+      if (!p || p.drag) return;
+      p.drag = true; clearTimeout(p.holdT);
+      clearTimeout(backT); clearFollow();
+      el.classList.add('dragging');
+      const par = el.parentNode;
+      p.inv = isSvg(el) && par && par.getScreenCTM && par.getScreenCTM() ? par.getScreenCTM().inverse() : null;
+      p.pre = o.history ? o.history.get() : undefined;
+      if (coachOff) coachOff();
+      mark(null);
+      o.onStart && o.onStart(info(p.lx, p.ly, p.kind, null));
+      update(p.lx, p.ly);
+    }
+    function update(cx, cy) {
+      p.over = overAt(cx, cy); mark(p.over);
+      follow(cx - p.cx0, cy - p.cy0);
+      o.onMove && o.onMove(info(cx, cy, p.kind, p.over));
+    }
+    function down(e) {
+      if (active || kp || (o.disabled && o.disabled()) || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      p = { id: e.pointerId, kind: e.pointerType || 'mouse', cx0: e.clientX, cy0: e.clientY, lx: e.clientX, ly: e.clientY, drag: false, over: null, holdT: 0 };
+      const a = pt(e.clientX, e.clientY); p.x0 = a.x; p.y0 = a.y;
+      active = h;
+      try { el.setPointerCapture(e.pointerId); } catch (err) { }
+      if (list && p.kind !== 'mouse') p.holdT = setTimeout(begin, HOLD);
+      o.onPress && o.onPress(info(e.clientX, e.clientY, p.kind, null));
+    }
+    function move(e) {
+      if (!p || e.pointerId !== p.id) return;
+      p.lx = e.clientX; p.ly = e.clientY;
+      if (!p.drag) {
+        const mx = e.clientX - p.cx0, my = e.clientY - p.cy0;
+        if (Math.hypot(mx, my) < TH) return;
+        if (list && p.kind !== 'mouse' && Math.abs(mx) < Math.abs(my)) { cleanup(); return; }   // 세로로 쓸면 스크롤에 맡김
+        begin();
+        return;
+      }
+      update(e.clientX, e.clientY);
+    }
+    function up(e) {
+      if (!p || e.pointerId !== p.id) return;
+      if (!p.drag) { const kind = p.kind; cleanup(); if (e.type === 'pointerup' && o.onTap) o.onTap(Object.assign(info(e.clientX, e.clientY, kind, null), { dx: 0, dy: 0 })); return; }
+      const ok = e.type === 'pointerup';
+      const over = ok ? overAt(e.clientX, e.clientY) : null;
+      const inf = info(e.clientX, e.clientY, p.kind, over), pre = p.pre;
+      const needT = targets().length > 0 && o.needTarget !== false;
+      const accept = ok && !(needT && !over) && (!o.onDrop || o.onDrop(inf) !== false);
+      cleanup();
+      if (accept) {
+        clearFollow();
+        if (o.history && pre !== undefined) o.history.push(pre);
+        say(o.describe ? o.describe(inf) : (over ? `${label}을(를) ${tlabel(over)}에 놓았어요` : ''));
+      } else {
+        back(inf);
+        if (ok) say(`놓을 수 없는 곳이라 ${label}이(가) 제자리로 돌아갔어요`);
+        o.onCancel && o.onCancel(inf);
+      }
+    }
+    function lost(e) { if (p && e.pointerId === p.id) up(Object.assign({}, { type: 'pointercancel', pointerId: e.pointerId, clientX: p.lx, clientY: p.ly })); }
+
+    function endKey() { kp = null; unmark(); }
+    function key(e) {
+      if (e.target !== el || e.altKey || e.ctrlKey || e.metaKey) return;
+      const k = e.key, ts = targets();
+      const stop = () => { e.preventDefault(); e.stopPropagation(); };
+      if (kp) {
+        if (/^Arrow/.test(k)) { stop(); kp.i = (kp.i + (k === 'ArrowRight' || k === 'ArrowDown' ? 1 : -1) + ts.length) % ts.length; mark(ts[kp.i]); say(`${tlabel(ts[kp.i])} (${kp.i + 1}/${ts.length}) — Enter로 놓기, Esc로 취소`); }
+        else if (k === 'Enter' || k === ' ') {
+          stop(); const t = ts[kp.i], pre = kp.pre; endKey();
+          const inf = { el, kind: 'key', cx: null, cy: null, x: null, y: null, dx: 0, dy: 0, over: t, overId: t ? (t.dataset.drop || t.id || null) : null };
+          if (!o.onDrop || o.onDrop(inf) !== false) { if (o.history && pre !== undefined) o.history.push(pre); say(o.describe ? o.describe(inf) : `${label}을(를) ${tlabel(t)}에 놓았어요`); }
+          else say(`${tlabel(t)}에는 놓을 수 없어요. 제자리에 두었어요`);
+        } else if (k === 'Escape' || k === 'Tab') { if (k === 'Escape') stop(); endKey(); say(`${label}을(를) 제자리에 두었어요`); }
+        return;
+      }
+      if ((k === 'Enter' || k === ' ') && ts.length && o.onDrop) {
+        stop(); kp = { i: 0, pre: o.history ? o.history.get() : undefined }; mark(ts[0]);
+        say(`${label}을(를) 들었어요. 화살표로 놓을 곳을 고르세요 — ${tlabel(ts[0])} (1/${ts.length}). Enter로 놓기, Esc로 취소`);
+        return;
+      }
+      if ((k === 'Enter' || k === ' ') && o.onTap) { stop(); o.onTap({ el, kind: 'key', dx: 0, dy: 0 }); return; }
+      if (/^Arrow/.test(k) && o.onNudge) {
+        stop();
+        const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+        const pre = o.history ? o.history.get() : undefined;
+        if (o.onNudge({ el, kind: 'key', dx: d[0], dy: d[1], big: e.shiftKey }) !== false && o.history && pre !== undefined) o.history.push(pre);
+        if (o.describe) say(o.describe({ el, kind: 'key' }));
+      }
+    }
+    const ts0 = e => { if (e.touches.length === 1) e.preventDefault(); };
+    const tm = e => { if (p && (p.drag || !list)) e.preventDefault(); };
+    const blur = () => { if (kp) endKey(); };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('lostpointercapture', lost);
+    el.addEventListener('keydown', key);
+    el.addEventListener('blur', blur);
+    el.addEventListener('touchmove', tm, { passive: false });
+    if (isSvg(el) && !list) el.addEventListener('touchstart', ts0, { passive: false });
+
+    const h = {
+      el,
+      get dragging() { return !!(p && p.drag); },
+      cancel() { if (p) { const inf = info(p.lx, p.ly, p.kind, null); const was = p.drag; cleanup(); if (was) back(inf); } if (kp) endKey(); },
+      destroy() {
+        h.cancel(); clearTimeout(backT); clearFollow();
+        ['pointerdown', down, 'pointermove', move, 'pointerup', up, 'pointercancel', up, 'lostpointercapture', lost, 'keydown', key, 'blur', blur].reduce((a, v, i, arr) => { if (i % 2 === 0) el.removeEventListener(v, arr[i + 1]); return a; }, 0);
+        el.removeEventListener('touchmove', tm); el.removeEventListener('touchstart', ts0);
+        el.classList.remove('drag-src', 'drag-list', 'dragging');
+      },
+    };
+    return h;
+  }
+
+  /* 되돌리기 쌓기: get()으로 상태를 떠 두고 undo()에서 set(상태) */
+  function history(o) {
+    const st = [], lim = o.limit || 30, ch = () => o.onChange && o.onChange(st.length);
+    return {
+      get: o.get,
+      push(s = o.get()) { st.push(s); if (st.length > lim) st.shift(); ch(); },
+      undo() { if (!st.length) return false; o.set(st.pop()); ch(); return true; },
+      clear() { st.length = 0; ch(); },
+      get size() { return st.length; },
+    };
+  }
+
+  /* 처음 한 번 안내 — 물체 옆 말풍선, 첫 조작(누르기·키)이나 ms 뒤 사라지고 다시 띄우지 않는다(localStorage) */
+  let coachOff = null;
+  function coach(el, text, c = {}) {
+    css();
+    const key = `ssv-coach-${(document.body && document.body.dataset.lab) || 'lab'}-${c.key || 'drag'}`;
+    try { if (localStorage.getItem(key)) return null; } catch (e) { }
+    const r0 = el.getBoundingClientRect(); if (!r0.width && !r0.height) return null;   // 안 보이면 다음 기회에
+    try { localStorage.setItem(key, '1'); } catch (e) { }
+    if (coachOff) coachOff();
+    const b = document.createElement('div'); b.className = 'drag-coach'; b.setAttribute('role', 'status'); b.textContent = text;
+    document.body.appendChild(b);
+    const r = el.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight;
+    let y = r.top - bh - 8; if (y < 64) y = r.bottom + 8;
+    b.style.left = Math.round(Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), innerWidth - bw - 8)) + 'px';
+    b.style.top = Math.round(Math.min(y, innerHeight - bh - 8)) + 'px';
+    requestAnimationFrame(() => b.classList.add('on'));
+    const off = () => {
+      clearTimeout(t); ['pointerdown', 'keydown', 'wheel'].forEach(ev => removeEventListener(ev, off, true));
+      b.classList.remove('on'); setTimeout(() => b.remove(), 220); if (coachOff === off) coachOff = null;
+    };
+    const t = setTimeout(off, c.ms || 4000);
+    ['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, off, true));
+    coachOff = off;
+    return { hide: off };
+  }
+
+  return { make, history, coach, get active() { return active; } };
+})();
+
 /* ═══════ 송쌤과학 중2 가상실험실 공통 부품 v1.0 — 지시약·검출 용액 색 (전역 Indicator) ═══════
    5단원(광합성 산물·식물의 호흡)과 6단원(영양소 검출)이 같은 색을 쓰도록 색을 한 곳에 둔다.
    lab.json "common_js"에 "indicator.js"를 넣으면 쓸 수 있다(SS와 관계없음, 순서 상관없음).
@@ -2074,7 +2372,7 @@ const Report = (() => {
   function open() {
     const s = SS.student(), recs = liveRecords(), hasAns = hasAnswers(), q = C.quest;
     openModal('학습 리포트', `
-      <p class="help-p">${s.sid ? `학번 ${esc(s.sid)} · 이름 ${esc(s.name)} <button class="linkbtn" id="rpChange">변경</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요.'}</p>
+      <p class="help-p">${s.sid ? `학번 ${esc(s.sid)} · 이름 ${esc(s.name)} <button class="linkbtn" id="rpChange">변경</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요. <button class="linkbtn" id="rpSet">지금 적기</button>'}</p>
       <fieldset class="opts"><legend>학습 리포트에 넣을 내용</legend>
         ${recs.map((r, i) => `<label class="check"><input type="checkbox" data-rp-rec="${i}" checked> ${r.label}</label>`).join('')}
         ${q ? `<label class="check"><input type="checkbox" id="opAns" ${hasAns ? 'checked' : 'disabled'}> 탐구 질문 답안${hasAns ? '' : ' (아직 쓴 답안이 없어요)'}</label>
@@ -2085,6 +2383,7 @@ const Report = (() => {
       <div class="dialog-actions"><button class="btn" id="wsPrint">${icon('record')}<span>빈 학습지 인쇄</span></button></div>`, {
       onOpen: () => {
         const ch = byId('rpChange'); if (ch) ch.onclick = askChange;
+        const st = byId('rpSet'); if (st) st.onclick = () => SS.askStudent('report', open, { force: true });   // v3.2: 기록이 없어도 학번을 먼저 적어 지난 기록을 이어할 수 있게
         byId('rpPrint').onclick = () => {
           const rec = [...document.querySelectorAll('[data-rp-rec]')].filter(b => b.checked).map(b => recs[+b.dataset.rpRec]);
           const oa = byId('opAns'), om = byId('opModel');
@@ -3802,18 +4101,19 @@ function theoryHtml(ctx) {
 }
 
 const HELP = {
-  how: `<ol><li><b>01 BTB 실험</b> — 빛(맑은 날·흐린 날·어두운 곳)을 고르고, 세 시험관의 30분 뒤 색을 예상한 다음 ▶ 30분 흐르게 하기를 눌러요. 30분이 12초 동안 흘러요.</li>
-    <li>30분이 지나면 시험관 C를 누르거나 위로 끌어 포일을 벗겨요. 결과는 아래 표에 저절로 적혀요. 빛을 바꿔 세 줄을 모두 채워 보세요.</li>
-    <li><b>02 낮과 밤</b> — 빛의 세기 눈금을 움직이며 광합성량 막대와 호흡량 막대, 기공으로 드나드는 기체 화살표를 견줘요. 아래 어둠상자 그래프에서는 손잡이 두 개로 이산화 탄소 선을 먼저 그려 보고 실제 선과 견줘요.</li>
+  how: `<ol><li><b>01 BTB 실험</b> — 빛(맑은 날·흐린 날·어두운 곳)을 고르고, 세 시험관의 30분 뒤 색을 예상한 다음 ▶ 30분 흐르게 하기를 눌러요. 30분이 12초 동안 흘러요. 시간 줄의 손잡이를 끌어 30분을 직접 흐르게 할 수도 있어요.</li>
+    <li>30분이 지나면 시험관 C를 누르거나 위로 끌어 포일을 벗겨요. 결과는 아래 표에 저절로 적혀요. 빛을 바꿔 세 줄을 모두 채워 보세요. 끌어서 바꾼 것은 장면 구석의 ‘되돌리기’(<kbd>Ctrl</kbd>+<kbd>Z</kbd>)로 한 번에 하나씩 되돌려요.</li>
+    <li><b>02 낮과 밤</b> — 식물 장면의 해를 위아래로 끌거나 빛의 세기 눈금을 움직이며 광합성량 막대와 호흡량 막대, 기공으로 드나드는 기체 화살표를 견줘요. 아래 어둠상자 그래프에서는 손잡이 두 개로 이산화 탄소 선을 먼저 그려 보고 실제 선과 견줘요.</li>
     <li><b>03 광합성과 호흡 견주기</b> — 카드를 끌어 빈칸에 놓거나, 카드를 누른 뒤 빈칸을 눌러요. 비교표는 칸마다 알맞은 말을 골라요.</li>
     <li><b>04 탐구 질문</b> — 간이 실험을 해 보고 내 문장으로 답해요. 모범 답안을 열면 처음 답안은 잠기고, 아래에 다시 쓸 수 있어요.</li></ol>`,
-  keys: '<kbd>Space</kbd> 30분 흐르게 하기·일시정지 · 빛 고르기와 빛의 세기 눈금 <kbd>←</kbd><kbd>→</kbd> · 시험관 C를 Tab으로 고른 뒤 <kbd>Enter</kbd> 포일 벗기기 · 그래프 손잡이 <kbd>↑</kbd><kbd>↓</kbd> 2 ppm씩(<kbd>Shift</kbd> 10 ppm씩) · 카드 <kbd>Enter</kbd> 고르기 → 빈칸 <kbd>Enter</kbd> 놓기 · <kbd>Esc</kbd> 고름 풀기',
+  keys: '<kbd>Space</kbd> 30분 흐르게 하기·일시정지 · 빛 고르기와 빛의 세기 눈금 <kbd>←</kbd><kbd>→</kbd> · 시험관 C를 Tab으로 고른 뒤 <kbd>Enter</kbd> 포일 벗기기 · 시간 손잡이 <kbd>←</kbd><kbd>→</kbd> 1분씩(<kbd>Shift</kbd> 5분씩)·<kbd>Home</kbd><kbd>End</kbd> · 해 <kbd>↑</kbd><kbd>↓</kbd> 한 칸씩 · 그래프 손잡이 <kbd>↑</kbd><kbd>↓</kbd> 2 ppm씩(<kbd>Shift</kbd> 10 ppm씩) · 카드 <kbd>Enter</kbd> 고르기 → 빈칸 <kbd>Enter</kbd> 놓기 · <kbd>Esc</kbd> 고름 풀기 · <kbd>Ctrl</kbd>+<kbd>Z</kbd> 끌어서 바꾼 것 되돌리기',
   model: `<ul><li>화면의 색과 값은 모두 <b>교육용 모델값</b>이에요. 온도 25 ℃, 검정말의 양과 용액의 양을 정해 두고 계산했어요. 실제 실험에서는 검정말의 양과 상태, 빛의 세기, 용액의 양에 따라 색이 변하는 빠르기와 정도가 달라요.</li>
     <li>BTB 용액의 색은 대표색이에요. 실제 색은 용액의 진하기와 주변 빛에 따라 조금 다르게 보여요.</li>
     <li>30분을 화면에서는 12초로 줄여 보여 줘요.</li>
     <li>‘흐린 날’은 이 모델에서 광합성량과 호흡량이 같아지는 빛의 세기(맑은 날의 약 4 %)로 정했어요. 실제 흐린 날의 밝기는 날마다 달라서, 실제 실험에서는 B가 A와 조금 다른 색이 될 수도 있어요.</li>
     <li>‘어두운 곳’ 그림에서도 색을 견줄 수 있게 시험관 뒤 흰 종이는 어둡게 하지 않았어요.</li>
     <li>02의 광합성량과 호흡량은 호흡량을 10으로 볼 때의 상대값이에요. 호흡량은 온도가 같으면 일정하다고 보았어요. 호흡은 빛과 관계없이 늘 일어나요.</li>
+    <li>02 장면에서 해의 높이는 빛의 세기를 나타내는 손잡이예요. 해가 낮으면 빛이 약하다고 보았지만, 실제로는 구름이나 그늘 때문에도 빛이 약해져요.</li>
     <li>빛의 세기 눈금은 약한 빛 쪽을 자세히 보려고 간격을 고르지 않게 두었어요(0, 1, 2, 3, 약 4, 5, 6, 8, 10, 15, 20, 30, 50, 100).</li>
     <li>광합성과 호흡에서 드나드는 이산화 탄소와 산소의 양을 1 : 1로 보았어요. 그래서 어둠상자 그래프의 두 선은 위아래로 같은 만큼 움직여요.</li>
     <li>기공 그림은 크게 그린 모형이에요. 실제 기공은 현미경으로 보아야 보이고, 주로 잎 뒷면에 많아요.</li>
@@ -3864,7 +4164,7 @@ const WORKSHEET_KEY = [
    01 상태 s1 = { light, phase, t, pred:{sunny:{A,B,C},…}, rows:{sunny:{pred,done}…}, tip } — 결과 색은 저장하지 않고 늘 Model로 다시 계산.
    02 상태 s2 = { stop, showResp, showPhoto, draw:{h5,h10,moved,compared} } · 03 상태 s3 = { slots, table, checkedD, checkedT }.
    저장값은 SS.init 뒤에 읽는다(store가 실험실 id를 알아야 함). record.js는 쓰지 않는다(결과 표는 줄이 3개로 정해짐). */
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const APP_DATE = '2026-12-12';
 const { $, $$, icon, store } = SS;
 const M = Model;
@@ -3973,6 +4273,38 @@ const rowsN = () => LIGHT_IDS.filter(l => s1.rows[l]).length;
 function rowNames(l) { if (!s1.rows[l]) return null; const L = M.lightOf(l).light, o = {}; M.TUBE_IDS.forEach(id => { o[id] = M.tubeAt(id, L, M.T_END).name; }); return o; }
 let loopH = null, lastSaveMin = -1, sayT1 = 0, peelAnim = 0;
 
+/* ═════════ 직접 조작 되돌리기(v1.2, drag.js) — 끌기 한 번 = 한 단계, 화면마다 하나 ═════════
+   01: 시간 손잡이·포일(누르기·단추도) — 01 상태를 통째로 떠 둠. ▶·이어서·빛·처음으로·표 비우기로 바꾸면 비운다(건너뛴 조작을 지우지 않게).
+   02: 해 끌기 {stop} · 그래프 손잡이 끌기 {draw} — 그 조각만 되돌림. 견주기·다시 그리기 때 비운다.
+   03: 카드 놓기·빼기·모두 내려놓기 {slots, checkedD}. */
+const h1 = Drag.history({
+  get: () => ({ light: s1.light, phase: s1.phase === 'running' ? 'paused' : s1.phase, t: s1.t, rows: JSON.parse(JSON.stringify(s1.rows)), tip: s1.tip }),
+  set: s => { stopLoop(); cancelAnimationFrame(peelAnim); Object.assign(s1, s); save1(); syncScene(true); render1(); say1(baseSay1()); SS.announce('되돌렸어요. ' + baseSay1()); },
+  onChange: () => syncUndo(),
+});
+const h2 = Drag.history({
+  get: () => ({ stop: s2.stop }),
+  set: s => { if (s.draw) s2.draw = Object.assign({}, s.draw); if (s.stop !== undefined) s2.stop = s.stop; save2(); render2(); SS.announce(s.draw ? '그래프 손잡이를 되돌렸어요.' : `빛의 세기를 ${M.STOP_SHOW[s2.stop]}(으)로 되돌렸어요.`); },
+  onChange: () => syncUndo(),
+});
+const h3 = Drag.history({
+  get: () => ({ slots: Object.assign({}, s3.slots), checkedD: s3.checkedD }),
+  set: s => { s3.slots = s.slots; s3.checkedD = s.checkedD; pick = null; save3(); render3D(); sayD(); SS.announce('카드를 되돌렸어요.'); },
+  onChange: () => syncUndo(),
+});
+const UNDO = { btb: [() => h1, '#undo1', '#foilHit'], daynight: [() => h2, '#undo2', '#sunHit'], relate: [() => h3, '#undo3', '#cardsHome'] };
+function syncUndo() {
+  Object.values(UNDO).forEach(([h, sel, back]) => {
+    const b = $(sel), n = h().size;
+    if (!n && document.activeElement === b) $(back).focus({ preventScroll: true });
+    b.hidden = !n;
+  });
+}
+function undoNow() {
+  const u = UNDO[SS.screen()]; if (!u || Drag.active) return;
+  if (!u[0]().undo()) SS.announce('되돌릴 조작이 없어요.');
+}
+
 function sceneView() { return mqOne.matches || mqLow.matches ? 'tall' : 'wide'; }
 function layout1() {
   const v = sceneView();
@@ -4058,6 +4390,7 @@ function renderTime() {
   mb.setAttribute('aria-disabled', String(p === 'done' || p === 'revealed' || (p === 'setup' && missing().length > 0)));
   mb.setAttribute('aria-label', p === 'setup' ? '30분 흐르게 하기 (Space)' : p === 'running' ? '일시정지 (Space)' : p === 'paused' ? '이어서 (Space)' : '30분 지남');
   rb.setAttribute('aria-disabled', String(p === 'setup'));
+  tpKnob.setAttribute('aria-disabled', String(timeLock()));
   renderClock();
 }
 function renderClock() {
@@ -4065,7 +4398,51 @@ function renderClock() {
   $('#tpFill').style.transform = `scaleX(${f.toFixed(4)})`;
   const tn = $('#tpNow'), s = M.fmtMin(s1.t);
   if (tn.textContent !== s) tn.textContent = s;
-  const bar = $('#tpBar'); bar.setAttribute('aria-valuenow', String(Math.floor(s1.t / 60))); bar.setAttribute('aria-valuetext', `${s} / 30분`);
+  tpKnob.style.left = `${(f * 100).toFixed(3)}%`;
+  tpKnob.setAttribute('aria-valuenow', String(Math.floor(s1.t / 60))); tpKnob.setAttribute('aria-valuetext', `${s} / 30분`);
+}
+
+/* ── 시간 손잡이(v1.2) — 끌기·키보드가 함께 부르는 상태 함수 setTime ── */
+const tpKnob = $('#tpKnob'), tpTrack = $('#tpTrack');
+function timeLock() { return s1.phase === 'done' || s1.phase === 'revealed' || (s1.phase === 'setup' && missing().length > 0); }
+function timeLockSay() { if (s1.phase === 'setup') say1(TEXT.needPred(missing()), true); else say1(s1.phase === 'done' ? TEXT.doneMain : TEXT.revealedMain, true); }
+function setTime(t, live) {
+  if (timeLock()) return false;
+  const was = s1.phase;
+  if (was === 'running') stopLoop();
+  if (was === 'setup') s1.tip = true;
+  s1.phase = 'paused'; s1.t = Math.max(0, Math.min(M.T_END, t));
+  if (!live && s1.t >= M.T_END) { finishRun(); return true; }
+  if (!live) { lastSaveMin = Math.floor(s1.t / 60); save1(); }
+  syncScene(true);
+  if (was !== 'paused') render1(); else { renderTime(); renderRuler(); }
+  say1(baseSay1());
+  return true;
+}
+function bindTime() {
+  let t0 = 0;
+  Drag.make(tpKnob, {
+    label: '시간 손잡이', follow: false, history: h1, disabled: timeLock,
+    onStart: () => { if (s1.phase === 'running') pauseRun(true); t0 = s1.t; },
+    onMove: i => { setTime(t0 + i.dx / (tpTrack.clientWidth || 1) * M.T_END, true); },
+    onDrop: i => setTime(t0 + i.dx / (tpTrack.clientWidth || 1) * M.T_END, false),
+    onNudge: d => {
+      if (timeLock()) { timeLockSay(); return false; }
+      const dir = d.dx || -d.dy, step = d.big ? 300 : 60, m = s1.t / 60;
+      const base = (dir > 0 ? Math.floor(m + 1e-6) : Math.ceil(m - 1e-6)) * 60, nt = Math.max(0, Math.min(M.T_END, base + dir * step));
+      if (nt === s1.t && s1.phase === 'paused') return false;
+      return setTime(nt, false);
+    },
+    describe: () => '',
+  });
+  tpKnob.addEventListener('pointerdown', () => { if (timeLock()) timeLockSay(); });
+  tpKnob.addEventListener('keydown', e => {
+    if (e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault(); e.stopPropagation();
+    if (timeLock()) { timeLockSay(); return; }
+    const pre = h1.get();
+    if (setTime(e.key === 'Home' ? 0 : M.T_END, false)) h1.push(pre);
+  });
 }
 
 /* ── 색 눈금 띠 ── */
@@ -4130,6 +4507,7 @@ function startRun() {
   if (s1.phase !== 'setup') return;
   const miss = missing();
   if (miss.length) { say1(TEXT.needPred(miss), true); return; }
+  h1.clear();
   s1.phase = 'running'; s1.t = 0; s1.tip = true; lastSaveMin = -1;
   save1(); syncScene(true); render1(); say1(TEXT.running(s1.light));
   startLoop();
@@ -4141,6 +4519,7 @@ function pauseRun(silent) {
 }
 function resumeRun() {
   if (s1.phase !== 'paused') return;
+  h1.clear();
   s1.phase = 'running'; save1(); render1(); say1(TEXT.running(s1.light));
   startLoop();
 }
@@ -4148,6 +4527,7 @@ function finishRun() {
   stopLoop();
   s1.t = M.T_END; s1.phase = 'done';
   save1(); syncScene(true); render1(); say1(baseSay1());
+  if (SS.screen() === 'btb') requestAnimationFrame(() => Drag.coach(foilHit, '포일을 위로 끌어 올리거나 눌러서 벗겨 보세요', { key: 'foil' }));
 }
 function mainAction() {
   const p = s1.phase;
@@ -4159,7 +4539,7 @@ function mainAction() {
 }
 function resetTime() {
   if (s1.phase === 'setup') { say1(TEXT.resetSetup, true); return; }
-  stopLoop(); cancelAnimationFrame(peelAnim);
+  stopLoop(); cancelAnimationFrame(peelAnim); h1.clear();
   s1.phase = 'setup'; s1.t = 0;
   save1(); syncScene(true); render1(); say1(TEXT.reset(s1.light));
 }
@@ -4167,7 +4547,7 @@ function setLight(id, focus) {
   if (!LIGHT_IDS.includes(id)) return;
   if (s1.phase === 'running' || s1.phase === 'paused') { say1(TEXT.lockLight, true); return; }
   if (id === s1.light) return;
-  cancelAnimationFrame(peelAnim);
+  cancelAnimationFrame(peelAnim); h1.clear();
   s1.light = id;
   if (s1.rows[id]) { s1.phase = 'revealed'; s1.t = M.T_END; }
   else { s1.phase = 'setup'; s1.t = 0; }
@@ -4181,6 +4561,7 @@ function choosePred(tube, pid) {
   if (s1.rows[s1.light]) { say1(TEXT.predKept, true); return; }
   s1.pred[s1.light] = Object.assign({}, s1.pred[s1.light], { [tube]: pid });
   save1(); renderGrid(); renderTime(); renderTable();
+  if (!missing().length && SS.screen() === 'btb') Drag.coach(tpKnob, '▶ 대신 이 손잡이를 끌어 시간을 흐르게 할 수도 있어요', { key: 'time' });
 }
 /* ── 포일 벗기기 ── */
 function peel(fromLift) {
@@ -4213,32 +4594,27 @@ function snapBack(fromLift) {
   if (SS.REDUCED) { syncScene(true); return; }
   peelAnim = requestAnimationFrame(f);
 }
+/* 포일(v1.2 drag.js) — 누르기·Enter = 벗기기, 위로 40 % 넘게 끌어 놓으면 벗기기, 덜 올리면 제자리(snapBack).
+   30분 전·벗긴 뒤에는 끌리지 않고(disabled) 누르면 까닭을 상태 문장에. 벗기기는 어느 입구든 되돌리기 한 단계 */
+function canPeelSay() {
+  if (s1.phase === 'revealed') { say1(TEXT.foilGone, true); return false; }
+  if (s1.phase !== 'done') { say1(TEXT.foilEarly, true); return false; }
+  return true;
+}
+function peelNow() { if (!canPeelSay()) return; h1.push(h1.get()); peel(); }
 function bindFoil() {
-  let fd = null;
-  foilHit.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && e.button) return;
-    e.preventDefault();
-    fd = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lift: 0, moved: false, ok: s1.phase === 'done', pxu: stage.clientWidth / Scenes.TB[tubes.viewName].vb[0] };
-    try { foilHit.setPointerCapture(e.pointerId); } catch (err) { }
+  let lift = 0, tapAt = -1e9;
+  const H = () => tubes.foilH() || 1;
+  Drag.make(foilHit, {
+    label: '시험관 C의 포일', follow: false, svg: tubes.svg, history: h1, disabled: () => s1.phase !== 'done',
+    onTap: () => { tapAt = performance.now(); peelNow(); },
+    onMove: i => { lift = Math.max(0, Math.min(H(), -i.dy)); tubes.set({ sky: s1.light, light: L1(), t: s1.t, foil: true, lift, fade: 1, btbLabel: false }); },
+    onDrop: () => { if (s1.phase !== 'done' || lift < 0.4 * H()) return false; const l = lift; lift = 0; tapAt = performance.now(); peel(l); return true; },
+    onRevert: () => { if (s1.phase === 'done' && lift) snapBack(lift); lift = 0; },
+    describe: () => '',
   });
-  foilHit.addEventListener('pointermove', e => {
-    if (!fd || fd.id !== e.pointerId) return;
-    const dx = e.clientX - fd.x0, dy = fd.y0 - e.clientY;
-    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) fd.moved = true;
-    if (!fd.ok) return;
-    fd.lift = Math.max(0, dy) / fd.pxu;
-    tubes.set({ sky: s1.light, light: L1(), t: s1.t, foil: true, lift: fd.lift, fade: 1, btbLabel: false });
-  });
-  const end = e => {
-    if (!fd || fd.id !== e.pointerId) return;
-    const d = fd; fd = null;
-    if (e.type === 'pointercancel') { if (d.ok && d.lift) snapBack(d.lift); return; }
-    if (!d.ok) { peel(); return; }
-    if (!d.moved) { peel(); return; }
-    if (d.lift >= 0.4 * tubes.foilH()) peel(d.lift); else snapBack(d.lift);
-  };
-  foilHit.addEventListener('pointerup', end); foilHit.addEventListener('pointercancel', end);
-  foilHit.addEventListener('click', e => { if (e.detail === 0) peel(); });
+  // 잠겼을 때(30분 전·벗긴 뒤) 누르면 까닭 — 단추라 누른 뒤 native click이 온다(누르기로 방금 벗겼으면 무시)
+  foilHit.addEventListener('click', () => { if (s1.phase !== 'done' && performance.now() - tapAt > 500) canPeelSay(); });
 }
 
 /* ═════════ 02 낮과 밤 ═════════ */
@@ -4265,7 +4641,38 @@ function layout2() {
   const w = Math.min(W, H * ar), h = w / ar;
   Object.assign(pstage.style, { width: `${w}px`, height: `${h}px`, left: `${(W - w) / 2}px`, top: `${(H - h) / 2}px` });
   plant.fit(); dg.fit(); ruler2.fit();
-  placeHandles();
+  placeHandles(); placeSun();
+}
+/* ── 해 끌기(v1.2) — 해의 높이 = 빛의 세기 눈금(위 13칸 맑은 낮 … 아래 0칸 밤). 같은 상태 함수 setStop ── */
+const sunHit = $('#sunHit');
+const SUN_PATH = { wide: [36, 120], tall: [24, 86] };   // 해 가운데 y(장면 단위): 13칸 → 0칸
+const sunY = (stop, v) => { const [a, b] = SUN_PATH[v] || SUN_PATH.wide; return a + (b - a) * (1 - stop / 13); };
+const stopAtY = (y, v) => { const [a, b] = SUN_PATH[v] || SUN_PATH.wide; return M.clampStop(Math.round(13 * (1 - (y - a) / (b - a)))); };
+let sunLiveY = null;   // 끄는 동안 해는 손가락을 따라 매끄럽게, 놓으면 칸 자리로
+function placeSun() {
+  const core = plant.svg.querySelector('.pl-sun-core'), sun = plant.svg.querySelector('.pl-sun'), vb = plant.svg.viewBox.baseVal;
+  if (!core || !sun || !vb || !vb.width) return;
+  const v = plant.viewName, [a, b] = SUN_PATH[v] || SUN_PATH.wide;
+  const y = sunLiveY === null ? sunY(s2.stop, v) : Math.max(a, Math.min(b, sunLiveY));
+  const cx = +core.getAttribute('cx'), cy = +core.getAttribute('cy'), r = +core.getAttribute('r');
+  sun.style.translate = `0px ${(y - cy).toFixed(2)}px`;
+  const pxu = (pstage.clientWidth || 1) / vb.width, sz = Math.ceil(Math.max(46, r * 2.6 * pxu));
+  Object.assign(sunHit.style, { left: `${cx / vb.width * 100}%`, top: `${y / vb.height * 100}%`, width: `${sz}px`, height: `${sz}px` });
+  sunHit.dataset.dim = String(s2.stop <= 3);
+  sunHit.setAttribute('aria-valuenow', String(s2.stop));
+  sunHit.setAttribute('aria-valuetext', `빛의 세기 ${M.STOP_SHOW[s2.stop]}${TEXT.stopName[s2.stop] ? ', ' + TEXT.stopName[s2.stop] : ''}`);
+}
+function bindSun() {
+  let y0 = 0;
+  Drag.make(sunHit, {
+    label: '해', follow: false, svg: plant.svg, history: h2,
+    onStart: () => { y0 = sunY(s2.stop, plant.viewName); },
+    onMove: i => { sunLiveY = y0 + i.dy; setStop(stopAtY(sunLiveY, plant.viewName)); },
+    onDrop: i => { sunLiveY = null; setStop(stopAtY(y0 + i.dy, plant.viewName)); return true; },
+    onCancel: () => { sunLiveY = null; placeSun(); },
+    onNudge: d => { const dir = d.dy ? -d.dy : d.dx, n = M.clampStop(s2.stop + dir * (d.big ? 3 : 1)); if (n === s2.stop) return false; setStop(n); },
+    describe: () => '',
+  });
 }
 function render2() {
   const i = s2.stop, L = M.STOPS[i], p = M.rel(M.P(L)), r = M.rel(M.R()), sg = M.sign(L);
@@ -4278,6 +4685,7 @@ function render2() {
   $('#d14Dec').setAttribute('aria-disabled', String(i <= 0)); $('#d14Inc').setAttribute('aria-disabled', String(i >= 13));
   $$('#d14Ticks .tk').forEach((t, k) => t.classList.toggle('on', k === i));
   plant.set({ light: L, resp: s2.showResp, photo: s2.showPhoto });
+  placeSun();
   bars.set(L);
   const big = TEXT.cmpBig(p, sg, r), why = TEXT.cmpWhy(sg, L);
   if ($('#cmpBig').textContent !== big) $('#cmpBig').textContent = big;
@@ -4331,17 +4739,21 @@ function setH(m, v) {
 }
 const yToVal = clientY => { const r = dgBox.getBoundingClientRect(), G = dg.geo(), vh = G.C.vb[1]; return G.V((clientY - r.top) / r.height * vh); };
 function bindGraph() {
+  /* 손잡이 끌기 한 번 = 되돌리기 한 단계(값이 바뀐 때만). 캡처를 잃어도 정리(v1.2) */
+  const pushDraw = pre => { const d = s2.draw; if (pre && (pre.h5 !== d.h5 || pre.h10 !== d.h10 || pre.moved !== d.moved)) h2.push({ draw: pre }); };
   [5, 10].forEach(m => {
-    const b = hd[m]; let id = null;
+    const b = hd[m]; let id = null, pre = null;
     b.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button) return;
+      if (id !== null || !e.isPrimary) return;
       e.preventDefault(); b.focus({ preventScroll: true });
       if (s2.draw.compared) { say2(TEXT.dgLocked, true); return; }
-      id = e.pointerId; try { b.setPointerCapture(id); } catch (err) { }
+      id = e.pointerId; pre = Object.assign({}, s2.draw); try { b.setPointerCapture(id); } catch (err) { }
     });
     b.addEventListener('pointermove', e => { if (id === e.pointerId) setH(m, yToVal(e.clientY)); });
-    const end = e => { if (id === e.pointerId) id = null; };
-    b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+    const end = e => { if (id !== e.pointerId) return; id = null; pushDraw(pre); pre = null; };
+    b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end);
+    b.addEventListener('touchmove', e => { if (id !== null && e.cancelable) e.preventDefault(); }, { passive: false });   // 브라우저 스크롤·관성(fling) 막기 — drag.js와 같음
     b.addEventListener('keydown', e => {
       const cur0 = m === 5 ? s2.draw.h5 : s2.draw.h10;
       let v = null;
@@ -4362,21 +4774,23 @@ function bindGraph() {
     if (e.pointerType === 'touch') { tp = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
     if (e.button) return;
     e.preventDefault();
-    const m = nearest(e.clientX); setH(m, yToVal(e.clientY)); hd[m].focus({ preventScroll: true });
+    const m = nearest(e.clientX), pre = Object.assign({}, s2.draw); setH(m, yToVal(e.clientY)); pushDraw(pre); hd[m].focus({ preventScroll: true });
   });
   dgLayer.addEventListener('pointerup', e => {
     if (!tp || tp.id !== e.pointerId) return;
     const t = tp; tp = null;
-    if (Math.abs(e.clientX - t.x) < 8 && Math.abs(e.clientY - t.y) < 8) { const m = nearest(e.clientX); setH(m, yToVal(e.clientY)); }
+    if (Math.abs(e.clientX - t.x) < 8 && Math.abs(e.clientY - t.y) < 8) { const m = nearest(e.clientX), pre = Object.assign({}, s2.draw); setH(m, yToVal(e.clientY)); pushDraw(pre); }
   });
   dgLayer.addEventListener('pointercancel', () => { tp = null; });
   $('#dgCompare').addEventListener('click', () => {
     if (s2.draw.compared) return;
     if (!s2.draw.moved) { say2(TEXT.dgNeedMove, true); return; }
+    h2.clear();
     s2.draw.compared = true; save2(); clearTimeout(sayT2); dgSayEl.classList.remove('is-warn'); renderGraph(true);
   });
   $('#dgRedo').addEventListener('click', () => {
     if (!s2.draw.compared) { say2(TEXT.dgNeedCompare, true); return; }
+    h2.clear();
     s2.draw = { h5: 0, h10: 0, moved: false, compared: false }; save2(); clearTimeout(sayT2); dgSayEl.classList.remove('is-warn'); renderGraph();
   });
   dg.onMode(() => placeHandles());
@@ -4439,13 +4853,14 @@ function sayD(t, warn) {
 function setPick(id) { pick = pick === id ? null : id; render3D(); sayD(); }
 function place(card, slot) {
   if (!M.CARD_IDS.includes(card) || !M.SLOT_IDS.includes(+slot)) return;
-  const from = slotOf(card);
+  const pre = h3.get(), from = slotOf(card);
   if (from) delete s3.slots[from];
   s3.slots[slot] = card;          // 찬 빈칸이면 있던 카드는 슬롯에서 빠져 제자리로 돌아간다
   s3.checkedD = false; pick = null;
+  h3.push(pre);
   save3(); render3D(); sayD();
 }
-function unplace(slot) { if (!s3.slots[slot]) return; delete s3.slots[slot]; s3.checkedD = false; save3(); render3D(); sayD(); }
+function unplace(slot) { if (!s3.slots[slot]) return; const pre = h3.get(); delete s3.slots[slot]; s3.checkedD = false; h3.push(pre); save3(); render3D(); sayD(); }
 function onBlank(slot, focusBack) {
   if (pick) { place(pick, slot); if (focusBack) focusBlank(slot); return; }
   if (s3.slots[slot]) { const c = s3.slots[slot]; unplace(slot); const b = $(`#cardrow [data-card="${c}"]`); if (focusBack && b) b.focus({ preventScroll: true }); return; }
@@ -4465,11 +4880,17 @@ function bindRelate() {
   };
   row.addEventListener('pointerdown', e => { const b = e.target.closest('[data-card]'); if (b) startDrag(e, b.dataset.card, null, b); });
   bl.addEventListener('pointerdown', e => { const b = e.target.closest('[data-slot]'); if (b && s3.slots[b.dataset.slot]) startDrag(e, s3.slots[b.dataset.slot], +b.dataset.slot, b); });
+  /* v1.2: 끄는 동안 놓을 곳(빈칸 6개, 빈칸에서 들었으면 카드 줄도)을 drag.js와 같은 점선으로, 위에 오면 실선.
+     놓을 수 없는 곳이면 200ms 동안 제자리로 돌아감. 캡처를 잃으면 취소. 놓기 한 번 = 되돌리기 한 단계(place·unplace) */
+  const tgts = d => [...$$('#blanks .rblank'), ...(d && d.fromSlot ? [row] : [])];
+  const mark = (d, over) => tgts(d).forEach(t => { t.classList.add('drag-target'); t.classList.toggle('drag-over', t === over); });
+  const unmark = () => $$('#lab3 .drag-target').forEach(t => t.classList.remove('drag-target', 'drag-over'));
   const move = e => {
     if (!dr || dr.id !== e.pointerId) return;
     if (!dr.on) {
       if (Math.hypot(e.clientX - dr.x0, e.clientY - dr.y0) < 6) return;
       dr.on = true;
+      if (ghost) ghost.remove();
       ghost = document.createElement('div');
       ghost.className = 'card ghost' + (ENERGY_CARDS.includes(dr.card) ? ' energy' : '');
       ghost.innerHTML = `<span class="card-t">${CARDS[dr.card]}</span>`;
@@ -4477,26 +4898,43 @@ function bindRelate() {
       dr.src.classList.add('lifting');
     }
     ghost.style.transform = `translate(${e.clientX - 50}px, ${e.clientY - 24}px)`;
-    const over = dropAt(e.clientX, e.clientY);
-    $$('#blanks .rblank').forEach(b => b.classList.toggle('over', b === over));
+    mark(dr, dropAt(e.clientX, e.clientY, dr));
   };
-  const dropAt = (x, y) => { if (ghost) ghost.style.display = 'none'; const h = document.elementFromPoint(x, y); if (ghost) ghost.style.display = ''; return h && h.closest ? h.closest('#blanks .rblank') : null; };
+  const dropAt = (x, y, d) => {
+    if (ghost) ghost.style.display = 'none'; const h = document.elementFromPoint(x, y); if (ghost) ghost.style.display = '';
+    if (!h || !h.closest) return null;
+    return h.closest('#blanks .rblank') || (d && d.fromSlot ? h.closest('#cardrow') : null);
+  };
+  const back = src => {   // 제자리로(200ms) — 상태는 그대로
+    const g = ghost; ghost = null;
+    const r = src.getBoundingClientRect();
+    if (!g || SS.REDUCED || !r.width) { if (g) g.remove(); src.classList.remove('lifting'); return; }
+    g.style.transition = 'transform 200ms cubic-bezier(.2,.7,.3,1)';
+    g.style.transform = `translate(${r.left + r.width / 2 - 50}px, ${r.top + r.height / 2 - 24}px)`;
+    setTimeout(() => { g.remove(); src.classList.remove('lifting'); }, 220);
+  };
   const end = e => {
     if (!dr || dr.id !== e.pointerId) return;
     const d = dr; dr = null;
     if (!d.on) return;
-    const over = e.type === 'pointercancel' ? null : dropAt(e.clientX, e.clientY);
-    if (ghost) { ghost.remove(); ghost = null; }
-    d.src.classList.remove('lifting');
-    $$('#blanks .rblank').forEach(b => b.classList.remove('over'));
+    const over = e.type === 'pointerup' ? dropAt(e.clientX, e.clientY, d) : null;
+    unmark();
     dragJustEnded = true; setTimeout(() => { dragJustEnded = false; }, 0);
-    if (over) { const sl = +over.dataset.slot; if (sl !== d.fromSlot) place(d.card, sl); }
-    else if (d.fromSlot) unplace(d.fromSlot);
+    const sl = over && over.dataset.slot ? +over.dataset.slot : 0;
+    // 상태 바꾸기(빈칸 innerHTML 다시 쓰기)는 이 손가락의 touchend가 지나간 뒤에 — pointerup 안에서 잡은 빈칸의 글자를 지우면
+    // touchend가 떨어져 나간 노드로 가서 바로 다음 탭의 click이 사라졌다(v1.2 실제 터치 검사)
+    const later = f => { if (ghost) { ghost.remove(); ghost = null; } d.src.classList.remove('lifting'); setTimeout(f, 0); };
+    if (sl && sl !== d.fromSlot) later(() => place(d.card, sl));
+    else if (over === row && d.fromSlot) later(() => unplace(d.fromSlot));
+    else { back(d.src); if (e.type === 'pointerup' && !sl) SS.announce(`놓을 수 없는 곳이라 ‘${CARDS[d.card]}’ 카드가 제자리로 돌아갔어요`); }
   };
   document.addEventListener('pointermove', move);
   document.addEventListener('pointerup', end, true); document.addEventListener('pointercancel', end, true);
+  document.addEventListener('lostpointercapture', e => { if (dr && dr.id === e.pointerId) end({ type: 'pointercancel', pointerId: e.pointerId }); }, true);
+  // 끄는 동안 touchmove를 막아 브라우저가 스크롤·관성(fling)을 시작하지 않게 — 안 막으면 끌기 바로 뒤 첫 탭(되돌리기)의 click이 가끔 사라졌다(v1.2 실제 터치 검사)
+  [row, bl].forEach(el => el.addEventListener('touchmove', e => { if (dr && e.cancelable) e.preventDefault(); }, { passive: false }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick && SS.screen() === 'relate' && !$('#modal').open && !$('#drawer').open) { pick = null; render3D(); sayD(); } });
-  $('#cardsHome').addEventListener('click', () => { if (!Object.keys(s3.slots).length && !pick) return; s3.slots = {}; s3.checkedD = false; pick = null; save3(); render3D(); sayD(); });
+  $('#cardsHome').addEventListener('click', () => { if (!Object.keys(s3.slots).length && !pick) return; const pre = h3.get(), had = Object.keys(s3.slots).length; s3.slots = {}; s3.checkedD = false; pick = null; if (had) h3.push(pre); save3(); render3D(); sayD(); });
   $('#checkD').addEventListener('click', () => {
     const n = 6 - Object.keys(s3.slots).length;
     if (n > 0) { sayD(TEXT.slotEmpty(n), true); return; }
@@ -4628,6 +5066,7 @@ function captureInfo(id) {
     SS.el('rect', { x: 0, y: 0, width: 900, height: 460, class: 'cap-bg' }, capDay);
     const pl = Scenes.Plant(SS.el('g', { transform: 'translate(10 10)' }, capDay), { view: 'wide' });
     pl.set({ light: L, resp: s2.showResp, photo: s2.showPhoto });
+    { const sg = capDay.querySelector('.pl-sun'), co = capDay.querySelector('.pl-sun-core'); if (sg && co) sg.setAttribute('transform', `translate(0 ${(sunY(s2.stop, 'wide') - +co.getAttribute('cy')).toFixed(2)})`); }   // 화면처럼 해 높이 = 빛의 세기
     const br = Scenes.Bars(SS.el('g', { transform: 'translate(382 6) scale(0.86)' }, capDay)); br.set(L, true);
     const big = SS.el('text', { x: 650, y: 34, class: 'cap-big' }, capDay); big.textContent = TEXT.cmpBig(p, sg, r);
     const b = M.tubeB30(L);
@@ -4683,7 +5122,7 @@ function learnItems() {
   return it;
 }
 function wipeAll() {
-  stopLoop(); cancelAnimationFrame(peelAnim);
+  stopLoop(); cancelAnimationFrame(peelAnim); h1.clear(); h2.clear(); h3.clear();
   s1 = S1_0(); s2 = S2_0(); s3 = S3_0(); pick = null;
   quest.wipe(); SS.tabBadge('quest', ''); SS.tabBadge('btb', '');
   save1(); save2(); save3();
@@ -4693,7 +5132,7 @@ function wipeAll() {
 function onScreen(id, prev) {
   if (prev === 'btb' && id !== 'btb') pauseRun();
   if (id === 'btb') requestAnimationFrame(layout1);
-  if (id === 'daynight') requestAnimationFrame(() => { layout2(); render2(); });
+  if (id === 'daynight') requestAnimationFrame(() => { layout2(); render2(); Drag.coach(sunHit, '해를 위아래로 끌어 빛의 세기를 바꿔 보세요', { key: 'sun' }); });
   if (id === 'relate') requestAnimationFrame(layout3);
   if (id === 'quest') quest.render();
 }
@@ -4723,7 +5162,7 @@ function bind() {
   });
   $('#pgrid').addEventListener('click', e => {
     const c = e.target.closest('.pchip'); if (c) { choosePred(c.dataset.tube, c.dataset.pred); c.focus({ preventScroll: true }); return; }
-    if (e.target.closest('#foilBtn')) peel();
+    if (e.target.closest('#foilBtn')) peelNow();
   });
   $('#pgrid').addEventListener('keydown', e => {
     const c = e.target.closest('.pchip'); if (!c) return;
@@ -4747,7 +5186,7 @@ function bind() {
       narrow: true,
       onOpen: () => {
         $('#clearYes').onclick = () => {
-          stopLoop(); cancelAnimationFrame(peelAnim);
+          stopLoop(); cancelAnimationFrame(peelAnim); h1.clear();
           s1.rows = {}; s1.pred = { sunny: {}, cloudy: {}, dark: {} }; s1.phase = 'setup'; s1.t = 0;
           save1(); SS.closeModal(); syncScene(true); render1(); say1(TEXT.cleared);
         };
@@ -4756,8 +5195,17 @@ function bind() {
   });
   $('#toDay').addEventListener('click', () => { s2.stop = M.lightOf(s1.light).stop; save2(); SS.go('daynight'); });
   $('#btbLink').addEventListener('click', () => { theoryJump = 'btb'; SS.openDrawer(); });
-  bindFoil();
+  bindFoil(); bindTime();
+  /* 되돌리기 단추·Ctrl+Z(01·02·03 — 그 화면의 끌기 한 단계) */
+  ['#undo1', '#undo2', '#undo3'].forEach(s => { const b = $(s); b.innerHTML = `${icon('undo')}<span>되돌리기</span>`; b.addEventListener('click', undoNow); });
+  document.addEventListener('keydown', e => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'z') return;
+    const t = e.target; if (t && t.closest && t.closest('input:not([type="range"]),textarea,select,[contenteditable="true"]')) return;
+    if ($('#modal').open || $('#drawer').open || !UNDO[SS.screen()]) return;
+    e.preventDefault(); undoNow();
+  });
   /* 02 */
+  bindSun();
   rng14.addEventListener('input', () => setStop(+rng14.value));
   $('#d14Dec').addEventListener('click', () => setStop(s2.stop - 1));
   $('#d14Inc').addEventListener('click', () => setStop(s2.stop + 1));
@@ -4782,6 +5230,7 @@ bind();
 layout1(); syncScene(true); render1(); say1(baseSay1());
 render2(); render3D(); renderTable3(); sayD(); sayT();
 SS.tabBadge('quest', quest.progress() ? `${quest.progress()}/${QUESTIONS.length}` : '');
+syncUndo();
 ready = true;
 if (SS.screen() === 'quest') quest.render();
 else requestAnimationFrame(layoutAll);
@@ -4802,6 +5251,7 @@ window.PlantRespLab = {
   setLight(id) { setLight(id); }, predict(p) { Object.keys(p || {}).forEach(k => choosePred(k, p[k])); }, start() { startRun(); }, finish() { if (s1.phase === 'setup') startRun(); if (s1.phase === 'running' || s1.phase === 'paused') finishRun(); }, peel() { peel(); }, reset() { wipeAll(); },
   setStop(n) { setStop(n); }, place(card, slot) { place(card, slot); }, pick(cell, v) { pickCell(cell, v); },
   direct(tube, light) { const T = M.TUBES[tube]; return GasChamber.run({ ...GasChamber.air(), leaf: T.leaf, volume: 1, temp: 25 }, { light: T.foil ? 0 : light, duration: 1800, interval: 30 }); },
+  undoSteps() { return { btb: h1.size, daynight: h2.size, relate: h3.size }; },   // 되돌리기 단계 수(읽기용)
   tubes, ruler, plant, bars, graph: dg, relate, get quest() { return quest; },
 };
 
