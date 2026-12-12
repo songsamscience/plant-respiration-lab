@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="1.0">
+<meta name="version" content="1.1">
 <meta name="description" content="검정말을 넣은 BTB 용액 시험관을 빛 조건을 달리해 두고 색 변화를 견주며 식물의 호흡과 광합성의 관계를 알아보는 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 식물의 호흡과 광합성">
 <meta property="og:description" content="BTB로 보는 낮과 밤 — 빛 하나에 세 시험관의 색이 갈라져요">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){try{var t=localStorage.getItem('ssv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style>
-/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.0 (정식판 — 탭 · 학번·이름 · 학습 리포트) ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.1 (정식판 — 탭 · 학번·이름 · 학습 리포트) ═══════
    shell.css(v2) 전체 사본 + 탭·폼·대화상자 부품·휴대폰 아래 탭 내비. shell.css와 함께 넣지 않는다.
    ① 테마와 무관한 토큰 → ② 테마 토큰(두 블록, 같은 목록) → ③ 마감 기본층 → ④ 껍데기 부품
    실험실마다 달라지는 장면 토큰·배치는 각 실험실 src/app.css에 둔다. */
@@ -105,6 +105,7 @@ body{height:100dvh;display:grid;grid-template-rows:var(--top-h) minmax(0,1fr) va
 .vdiv{width:1px;height:15px;background:var(--line-2);flex:none}
 .social{position:relative;width:34px;height:34px;display:grid;place-items:center;border-radius:var(--r-1);color:var(--text-2);text-decoration:none;flex:none}
 .social::before{content:'';position:absolute;inset:-5px}
+#ig{margin-left:2px}   /* v3.1: 채널 아이콘 두 개의 44px hit가 겹치지 않게 (34 + 브랜드 간격 8 + 2 = 44) */
 .social svg{width:21px;height:21px}
 .social .yt-body{fill:currentColor}.social .yt-play{fill:var(--surface-1)}
 .social .ig-line{fill:none;stroke:currentColor;stroke-width:2}.social .ig-dot{fill:currentColor}
@@ -227,6 +228,21 @@ dialog::backdrop{background:var(--scrim)}
 .screen{height:100%;min-height:0;min-width:0}
 @media (max-width:1100px){.top-title .std{display:none}}
 @media (max-width:900px){.tab .tl-long{display:none}.tab .tl-short{display:inline}.tab{padding:0 10px 0 9px}}
+/* v3.1 상단 막대 맞춤 (shell_v3.js fitTop): 601px 이상에서 막대가 가로로 넘치거나 제목이 120px보다 좁아지면 data-fit을 한 단계씩 올린다.
+   1 짧은 탭 이름 · 2 탭·막대 간격 줄임 · 3 브랜드 글자·구분선·탭 아이콘 숨김(탭 이름·배지·채널 아이콘은 그대로) · 4 막대 안쪽 여백·탭 여백을 더 줄임(601px 근처 + 배지).
+   탭은 아이콘이 빠져도 hit 44px(42 + ::before 1px씩) */
+.tab{min-width:42px;justify-content:center}
+@media (min-width:601px){
+  .topbar:is([data-fit="1"],[data-fit="2"],[data-fit="3"],[data-fit="4"]) .tab .tl-long{display:none}
+  .topbar:is([data-fit="1"],[data-fit="2"],[data-fit="3"],[data-fit="4"]) .tab .tl-short{display:inline}
+  .topbar[data-fit="1"] .tab{padding:0 10px 0 9px}
+  .topbar:is([data-fit="2"],[data-fit="3"]){gap:8px}
+  .topbar:is([data-fit="2"],[data-fit="3"]) .tab{padding:0 7px 0 6px;gap:5px}
+  .topbar:is([data-fit="3"],[data-fit="4"]) .brand .word,.topbar:is([data-fit="3"],[data-fit="4"]) .brand .vdiv,.topbar:is([data-fit="3"],[data-fit="4"])>.vdiv,.topbar:is([data-fit="3"],[data-fit="4"]) .tab>svg{display:none}
+  .topbar[data-fit="4"]{gap:6px;padding:0 6px 0 10px}
+  .topbar[data-fit="4"] .tab{padding:0 5px;gap:4px}
+  .topbar[data-fit="4"] .utilities .hsep{margin:0 2px}
+}
 
 /* ═══ v3 · 폼 · 대화상자 부품 (학번·이름, 학습 리포트, 초기화 확인) ═══ */
 .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
@@ -269,6 +285,10 @@ fieldset.opts legend{padding:0 6px;font:800 13px/1 var(--font-ui)}
   .brand .word,.brand .vdiv{display:none}
   .social{width:30px}
   .social svg{width:18px;height:18px}
+  /* v3.1: 채널 링크 hit 44×44, 서로·제목과 겹치지 않게 — 유튜브는 왼쪽 브랜드 표식 위로, 인스타는 막대 간격(6px)까지 넓힘 */
+  #ig{margin-left:6px}
+  #yt::before{inset:-5px 0 -5px -14px}
+  #ig::before{inset:-5px -6px -5px -8px}
   .utilities .hsep{margin:0 2px}
   .icon-btn{width:40px;height:40px}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;gap:2px;height:calc(var(--strip-h) + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line-1);border-radius:0;background:var(--surface-1);justify-content:space-around}
@@ -900,11 +920,6 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
 
 /* ═══ 좁은 화면 ═══ */
 @media (max-width:1180px){.lab2{grid-template-columns:min(400px,36%) minmax(0,1fr)}.barrow{grid-template-columns:230px minmax(0,1fr)}}
-/* 상단 막대: 탭 이름(「광합성과 호흡 견주기」)이 길어 공통 껍데기(≤900에서만 짧은 이름)로는 910~1010px, 배지가 붙은 760~780px에서 가로로 넘침 → 601~1023px은 짧은 이름, 601~820px은 탭·막대 간격을 줄임 */
-@media (min-width:601px) and (max-width:1023px){.tab .tl-long{display:none}.tab .tl-short{display:inline}.tab{padding:0 10px 0 9px}}
-@media (min-width:601px) and (max-width:820px){.tab{padding:0 7px 0 6px;gap:5px}.topbar{gap:8px}}
-/* 601~760px(작은 태블릿 세로·가로 휴대폰)은 그래도 넘침 → 휴대폰처럼 브랜드 글자·구분선을 숨기고 탭 아이콘을 뺌(탭 이름·배지는 그대로) */
-@media (min-width:601px) and (max-width:760px){.brand .word,.brand .vdiv,.topbar>.vdiv{display:none}.tab>svg{display:none}}
 /* 861~1100: 한 줄, 페이지 스크롤(sticky 없음) */
 @media (max-width:1100px){
   main.app{overflow:auto}
@@ -1167,7 +1182,7 @@ figure.mini{margin:0;position:sticky;top:8px;border:1px solid var(--line-1);bord
 <div class="sr-only" id="live" aria-live="polite"></div>
 <div class="printview" id="printview"></div>
 <script>
-/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.0 (정식판) — 테마 · 전체화면 · 화면 탭 · 도움말 · 원리 카드 · 결과 저장 · 학번·이름 · 학습 리포트 연결 · 단축키 ═══════
+/* ═══════ 송쌤과학 중2 가상실험실 공통 껍데기 v3.1 (정식판) — 테마 · 전체화면 · 화면 탭 · 도움말 · 원리 카드 · 결과 저장 · 학번·이름 · 학습 리포트 연결 · 단축키 ═══════
    shell.js(v2) 전체 사본에 화면 탭·학번·이름·이어하기·초기화·리포트 연결을 더했다. 전역 이름은 그대로 SS.
    각 실험실은 SS.init({...})을 한 번 부른다. 채널 주소는 이 파일의 CHANNELS 한 곳에서만 정의한다. */
 const SS = (() => {
@@ -1346,9 +1361,31 @@ const SS = (() => {
     document.body.dataset.screen = id;
     store.set('screen', id);
     if (CFG.onScreen) CFG.onScreen(id, prev);
+    fitTop();   // 고른 탭은 굵은 글자라 폭이 바뀜
     if (CFG.onResize) requestAnimationFrame(CFG.onResize);
   }
-  function tabBadge(id, text) { const b = $('#tb-' + id); if (!b) return; b.textContent = text || ''; b.hidden = !text; }
+  function tabBadge(id, text) {
+    const b = $('#tb-' + id); if (!b) return;
+    text = text || '';
+    if (b.textContent === text && b.hidden === !text) return;
+    b.textContent = text; b.hidden = !text;
+    fitTop();   // 배지가 붙으면 탭이 넓어짐
+  }
+  /* v3.1 상단 막대 맞춤: 601px 이상에서 막대가 가로로 넘치거나 제목이 min(제 너비, 120px)보다 좁으면 data-fit 0→1→2→3→4 (CSS 「상단 막대 맞춤」).
+     탭 이름 길이·배지·리포트 단추가 실험실마다 달라 폭 구간을 정해 둘 수 없으므로 실제로 재어 고른다. 휴대폰(≤600)은 탭이 아래 내비라 0. */
+  function fitTop() {
+    const tb = $('header.topbar'), u = tb && $('.utilities', tb), h = tb && $('.top-title h1', tb);
+    if (!u || !h) return;
+    tb.dataset.fit = '0';
+    if (matchMedia('(max-width:600px)').matches) return;
+    for (let k = 0; k <= 4; k++) {
+      tb.dataset.fit = String(k);
+      const r = tb.getBoundingClientRect(), pr = parseFloat(getComputedStyle(tb).paddingRight) || 0;
+      const over = u.getBoundingClientRect().right - (r.right - pr);
+      const narrow = h.clientWidth < Math.min(h.scrollWidth, 120) - 0.5;
+      if (over <= 0.5 && !narrow) return;
+    }
+  }
 
   /* ── 대화상자 (네이티브 <dialog>) ── */
   let modalReturn = null, drawerReturn = null;
@@ -1379,6 +1416,7 @@ const SS = (() => {
     const b = $('#reportBtn'); if (!b) return;
     b.innerHTML = icon('report');
     b.hidden = !reportFn;
+    fitTop();
     if (!reportBound) { reportBound = true; b.addEventListener('click', openReport); }
   }
   function openReport() { if (reportFn) reportFn(); }
@@ -1633,9 +1671,11 @@ const SS = (() => {
       else if (CFG.onKey && !inDialog) CFG.onKey(e);
     });
     let rz = 0;
-    addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => CFG.onResize && CFG.onResize()); });
+    addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { fitTop(); if (CFG.onResize) CFG.onResize(); }); });
     renderTabs();
     if (SCREENS.length) { const s0 = store.get('screen'); go(SCREENS.some(s => s.id === s0) ? s0 : SCREENS[0].id); }
+    fitTop();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTop);   // 웹 글꼴이 늦게 오면 글자 폭이 바뀜
     const fl = store.get('flash');
     if (fl) { store.del('flash'); setTimeout(() => toast(fl), 300); }
   }
@@ -3824,7 +3864,7 @@ const WORKSHEET_KEY = [
    01 상태 s1 = { light, phase, t, pred:{sunny:{A,B,C},…}, rows:{sunny:{pred,done}…}, tip } — 결과 색은 저장하지 않고 늘 Model로 다시 계산.
    02 상태 s2 = { stop, showResp, showPhoto, draw:{h5,h10,moved,compared} } · 03 상태 s3 = { slots, table, checkedD, checkedT }.
    저장값은 SS.init 뒤에 읽는다(store가 실험실 id를 알아야 함). record.js는 쓰지 않는다(결과 표는 줄이 3개로 정해짐). */
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const APP_DATE = '2026-12-12';
 const { $, $$, icon, store } = SS;
 const M = Model;
